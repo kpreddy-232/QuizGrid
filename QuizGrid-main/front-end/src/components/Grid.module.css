@@ -1,0 +1,227 @@
+/* Gradient Background */
+body {
+  margin: 0;
+  font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #000000;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background-color 1s ease;
+}
+
+/* Subtle Pulse Animation */
+.gridContainer {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  width: 300px;
+  height: 300px;
+  border: 2px solid rgba(212, 160, 23, 0.2);
+  position: relative;
+  background: rgba(74, 44, 110, 0.05);
+  animation: pulseBackground 5s infinite alternate;
+  border-radius: 10px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes pulseBackground {
+  from {
+    background-color: rgba(74, 44, 110, 0.05);
+  }
+  to {
+    background-color: rgba(74, 44, 110, 0.15);
+  }
+}
+
+/* Individual Cells */
+.cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: bold;
+  border: 0.5px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cell:hover {
+  transform: scale(1.05);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  z-index: 1;
+}
+
+/* Conditional cell colors */
+.redCell {
+  background-color: rgba(255, 0, 0, 0.85);
+  color: white;
+  border-radius: 5px;
+}
+
+.blueCell {
+  background-color: rgba(0, 140, 255, 0.85);
+  color: white;
+  border-radius: 5px;
+}
+
+.orangeCell {
+  background-color: rgba(251, 255, 0, 0.85);
+  color: black;
+  border-radius: 5px;
+}
+
+/* Player and Computer Cells */
+.playerCell {
+  background: linear-gradient(135deg, #26a69a, #00695c);
+  color: white;
+  font-weight: bold;
+  border: 0.5px solid #00695c;
+}
+
+.computerCell {
+  background: linear-gradient(135deg, #9b59b6, #8e44ad);
+  color: white;
+  font-weight: bold;
+  border: 0.5px solid #6f2c91;
+}
+
+/* Options Container */
+.optionsContainer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  list-style: none;
+  padding: 20px;
+}
+
+.optionBox {
+  width: 140px;
+  height: 60px;
+  background: linear-gradient(to bottom, #ffffff, #f0f0f0);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 5px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.optionBox:hover {
+  background: linear-gradient(to bottom, #e0e0e0, #dcdcdc);
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.3);
+  transform: scale(1.05);
+}
+
+.correctOption {
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+  color: white;
+  border: none;
+}
+
+.incorrectOption {
+  background: linear-gradient(135deg, #e74c3c, #c0392b);
+  color: white;
+  border: none;
+}
+
+.correctAnswerMsg {
+  color: #d4a017;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+/* Add subtle animations */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.correctOption, .incorrectOption {
+  animation: pulse 0.5s ease-in-out;
+}
+
+/* Responsive Design for Smaller Screens */
+@media (max-width: 600px) {
+  .gridContainer {
+    width: 200px;
+    height: 200px;
+  }
+
+  .cell {
+    font-size: 12px;
+  }
+
+  .optionBox {
+    width: 100px;
+    height: 40px;
+    font-size: 12px;
+  }
+}
+
+/* General Button Styling */
+.button {
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Logout Button Styling */
+.logoutButton {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  box-shadow: 0 4px 6px rgba(239, 68, 68, 0.3);
+}
+
+.logoutButton:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 15px rgba(239, 68, 68, 0.5);
+}
+
+/* New Game Button Styling */
+.newGameButton {
+  background: linear-gradient(135deg, #26a69a, #00897b);
+  box-shadow: 0 4px 6px rgba(38, 166, 154, 0.3);
+}
+
+.newGameButton:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 15px rgba(38, 166, 154, 0.5);
+}
+
+.correctOption {
+  background: #00e676 !important;
+  color: white !important;
+}
+.incorrectOption {
+  background: #ef4444 !important;
+  color: white !important;
+}
+
+/* Add Button Spacing */
+.buttonContainer {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+
+  @media (max-width: 480px) {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+.disabledOption {
+  pointer-events: none;
+  opacity: 0.6;
+}
